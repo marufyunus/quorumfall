@@ -1,0 +1,91 @@
+# A fictional three-node cluster with four realistic mistakes in it.
+# Nothing here describes a real site.
+name: demo-cluster
+power: [feed-a, feed-b]
+
+switches:
+  leaf1: {power: [feed-a, feed-b]}
+  leaf2: {power: [feed-a, feed-b]}
+  mgmt1: {power: [feed-a]}
+
+switch_links:
+  - {a: leaf1, b: leaf2, name: peer-link}
+  - {a: leaf1, b: mgmt1, name: mgmt-uplink}
+
+devices:
+  fw1: {uplinks: [leaf1, leaf2], power: [feed-a, feed-b]}
+  nas1: {uplinks: [leaf2], power: [feed-b]}      # mistake: one uplink, one feed
+
+gateway: fw1
+
+cluster:
+  networks: [cluster]                            # mistake: no second corosync link
+
+ceph:
+  network: storage
+
+hosts:
+  pve1:
+    memory_gb: 256
+    mon: true
+    power: [feed-a, feed-b]
+    nics:
+      eno1: {switch: mgmt1, port: ge-0/0/1}
+      ens1f0: {switch: leaf1, port: xe-0/0/1, card: slot1}
+      ens1f1: {switch: leaf2, port: xe-0/0/1, card: slot1}
+      ens2f0: {switch: leaf1, port: xe-0/0/11, card: slot2}
+      ens2f1: {switch: leaf2, port: xe-0/0/11, card: slot2}
+    networks:
+      cluster: [eno1]
+      vm: [ens1f0, ens2f1]
+      storage: [ens2f0, ens1f1]
+    pools:
+      local-zfs: {layout: mirror, disks: [sda, sdb]}
+    osds: {0: nvme0n1, 1: nvme1n1}
+  pve2:
+    memory_gb: 256
+    mon: true
+    power: [feed-a, feed-b]
+    nics:
+      eno1: {switch: mgmt1, port: ge-0/0/2}
+      ens1f0: {switch: leaf1, port: xe-0/0/2, card: slot1}
+      ens1f1: {switch: leaf1, port: xe-0/0/22, card: slot1}
+      ens2f0: {switch: leaf1, port: xe-0/0/12, card: slot2}
+      ens2f1: {switch: leaf2, port: xe-0/0/12, card: slot2}
+    networks:
+      cluster: [eno1]
+      vm: [ens1f0, ens1f1]                       # mistake: both links on leaf1
+      storage: [ens2f0, ens2f1]
+    pools:
+      local-zfs: {layout: mirror, disks: [sda, sdb]}
+    osds: {2: nvme0n1, 3: nvme1n1}
+  pve3:
+    memory_gb: 256
+    mon: true
+    power: [feed-a, feed-b]
+    nics:
+      eno1: {switch: mgmt1, port: ge-0/0/3}
+      ens1f0: {switch: leaf1, port: xe-0/0/3, card: slot1}
+      ens1f1: {switch: leaf2, port: xe-0/0/3, card: slot1}
+      ens2f0: {switch: leaf1, port: xe-0/0/13, card: slot2}
+      ens2f1: {switch: leaf2, port: xe-0/0/13, card: slot2}
+    networks:
+      cluster: [eno1]
+      vm: [ens1f0, ens2f1]
+      storage: [ens2f0, ens1f1]
+    pools:
+      local-zfs: {layout: single, disks: [sda]}  # mistake: no mirror
+    osds: {4: nvme0n1, 5: nvme1n1}
+
+storages:
+  ceph-vm: {type: ceph, size: 3, min_size: 2, failure_domain: host}
+  local-zfs: {type: local}
+  nas-iso: {type: shared, server: nas1, network: storage}
+
+guests:
+  100: {name: web-1, host: pve1, memory_gb: 32, storages: [ceph-vm], networks: [vm], ha: true}
+  101: {name: web-2, host: pve2, memory_gb: 32, storages: [ceph-vm], networks: [vm], ha: true}
+  102: {name: db-1, host: pve2, memory_gb: 96, storages: [ceph-vm], networks: [vm], ha: true}
+  103: {name: db-2, host: pve3, memory_gb: 96, storages: [ceph-vm], networks: [vm], ha: true}
+  104: {name: ci-runner, host: pve3, memory_gb: 64, storages: [local-zfs], networks: [vm]}
+  105: {name: media, host: pve1, memory_gb: 16, storages: [ceph-vm, nas-iso], networks: [vm]}

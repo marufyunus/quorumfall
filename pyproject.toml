@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quorumfall"
+description = "Simulate infrastructure failures before they happen: Proxmox, Ceph, switches, power."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Maruf Yunus" }]
+keywords = ["proxmox", "ceph", "network", "infrastructure", "resilience", "lldp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = ["PyYAML>=6"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
+
+[project.scripts]
+quorumfall = "quorumfall.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/marufyunus/quorumfall"
+Issues = "https://github.com/marufyunus/quorumfall/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "quorumfall.__version__" }
+
+[tool.setuptools.package-data]
+quorumfall = ["demo.yaml", "py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
