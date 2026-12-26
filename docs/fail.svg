@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="638" height="484" viewBox="0 0 638 484" role="img" aria-label="quorumfall fail -i demo switch:leaf1">
+<rect width="638" height="484" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e6edf3" xml:space="preserve">
+<text x="24.0" y="56" textLength="8.4" font-weight="700" fill="#7ee787">$</text>
+<text x="40.9" y="56" textLength="303.5">quorumfall fail -i demo switch:leaf1</text>
+<text x="24.0" y="96" textLength="59.0" font-weight="700">Failing</text>
+<text x="91.4" y="96" textLength="101.2">switch:leaf1</text>
+<text x="24.0" y="136" textLength="59.0" font-weight="700">Cluster</text>
+<text x="40.9" y="156" textLength="16.9" font-weight="700" fill="#7ee787">OK</text>
+<text x="133.6" y="156" textLength="50.6">quorum</text>
+<text x="24.0" y="196" textLength="59.0" font-weight="700">Storage</text>
+<text x="40.9" y="216" textLength="16.9" font-weight="700" fill="#7ee787">OK</text>
+<text x="133.6" y="216" textLength="59.0">ceph-vm</text>
+<text x="40.9" y="236" textLength="16.9" font-weight="700" fill="#7ee787">OK</text>
+<text x="133.6" y="236" textLength="75.9">local-zfs</text>
+<text x="40.9" y="256" textLength="16.9" font-weight="700" fill="#7ee787">OK</text>
+<text x="133.6" y="256" textLength="59.0">nas-iso</text>
+<text x="24.0" y="296" textLength="50.6" font-weight="700">Guests</text>
+<text x="40.9" y="316" textLength="33.7" font-weight="700" fill="#ff7b72">DOWN</text>
+<text x="133.6" y="316" textLength="92.7">101 (web-2)</text>
+<text x="293.8" y="316" textLength="320.3">network vm on pve2 has no working link</text>
+<text x="40.9" y="336" textLength="33.7" font-weight="700" fill="#ff7b72">DOWN</text>
+<text x="133.6" y="336" textLength="84.3">102 (db-1)</text>
+<text x="293.8" y="336" textLength="320.3">network vm on pve2 has no working link</text>
+<text x="40.9" y="356" textLength="67.4" font-weight="700" fill="#e3b341">DEGRADED</text>
+<text x="133.6" y="356" textLength="92.7">100 (web-1)</text>
+<text x="293.8" y="356" textLength="252.9">network vm on pve1 lost ens1f0</text>
+<text x="40.9" y="376" textLength="67.4" font-weight="700" fill="#e3b341">DEGRADED</text>
+<text x="133.6" y="376" textLength="84.3">103 (db-2)</text>
+<text x="293.8" y="376" textLength="252.9">network vm on pve3 lost ens1f0</text>
+<text x="40.9" y="396" textLength="67.4" font-weight="700" fill="#e3b341">DEGRADED</text>
+<text x="133.6" y="396" textLength="126.4">104 (ci-runner)</text>
+<text x="293.8" y="396" textLength="252.9">network vm on pve3 lost ens1f0</text>
+<text x="40.9" y="416" textLength="67.4" font-weight="700" fill="#e3b341">DEGRADED</text>
+<text x="133.6" y="416" textLength="92.7">105 (media)</text>
+<text x="293.8" y="416" textLength="252.9">network vm on pve1 lost ens1f0</text>
+<text x="24.0" y="456" textLength="396.2">6 guests: 2 down, 0 restarted, 4 degraded, 0 ok</text>
+</g></svg>
