@@ -77,11 +77,10 @@ cards, or your gateway. Discovery prints a note for everything it could not lear
 Results are deterministic and use worst-case assumptions. The
 [model notes](docs/model.md) list each one, along with what is left out.
 
-## Status
+## Feedback
 
-This is an early release. The simulator is covered by tests. Discovery has been tested against
-a simulated API, not yet against a wide range of live clusters, so check a generated inventory
-before you rely on it. Reports from real clusters are very welcome.
+Issues and pull requests are welcome. Check a generated inventory before you rely on it, because some
+details have to be filled in by hand.
 
 ## License
 
